@@ -18,19 +18,19 @@ do
         --output text
     )
 
-    echo "$instance ID: $instance_id"
+    echo "$instance instance ID: $instance_id"
 
     if [ $instance!="frontend" ]; then
         IP=$( aws ec2 describe-instances --instance-ids $instance_id \
             --query "Reservations[].Instances[].PrivateIpAddress" --output text
         )
-        r53_record = "$instance.$domain_name"
+        r53_record="${instance}.${domain_name}"
 
     else
         IP=$( aws ec2 describe-instances --instance-ids $instance_id \
             --query "Reservations[].Instances[].PublicIpAddress" --output text
         )
-        r53_record = "$domain_name"
+        r53_record="{$domain_name}"
     fi
 
     # update R53 record
@@ -43,14 +43,15 @@ do
                 {
                     "Action": "UPSERT",
                     "ResourceRecordSet": {
-                    "Name": "$r53_record",
+                    "Name": "'$r53_record'",
                     "Type": "A",
                     "TTL": 1,
                     "ResourceRecords": [
-                        { "Value": "$IP" }]
+                        { "Value": "'$IP'" }]
                 }
             }
         ]
     }'
 
+    echo "updated R53 RECORD FOR $instance"
 done
