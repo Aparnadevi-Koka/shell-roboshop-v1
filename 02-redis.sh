@@ -31,7 +31,7 @@ validate(){
     fi
 }
 
-echo "$(timestamp) [INFO] ===== Script started execution ======"
+echo "$(timestamp) [INFO] ===== Script started execution ======" | tee -a $logs_file
 
 dnf module disable redis -y &>> $logs_file
 dnf module enable redis:7 -y &>> $logs_file
@@ -44,3 +44,7 @@ validate $? "Allowing remote connections to Redis"
 systemctl enable redis &>> $logs_file
 systemctl start redis
 validate $? "Enable and start Redis"
+
+
+echo "$(timestamp) [INFO] time taken is $SECONDS seconds"
+echo "$(timestamp) [INFO] ===== Script started execution ======" | tee -a $logs_file
