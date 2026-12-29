@@ -14,7 +14,7 @@ fi
 
 mkdir -p "$logs_folder"
 
-echo "script started execution at $(date '+%F %T')" &>> $logs_file
+echo "script started execution at $(date '+%F %T')" 
 
 
 validate(){
@@ -30,9 +30,9 @@ validate(){
 cp mongo.repo /etc/yum.repos.d/mongo.repo
 validate $? "Adding mongo repo"
 
-dnf install mongodb-org -y &>>$logs_file
+dnf install mongodb-org -y 
 validate $? "install MongoDB"
 
-systemctl enable mongod &>>$logs_file
-systemctl start mongod  &>>$logs_file
+systemctl enable mongod 
+systemctl start mongod  
 validate $? "enable and start mongodb"
