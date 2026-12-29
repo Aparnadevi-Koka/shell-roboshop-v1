@@ -18,4 +18,5 @@ do
         --output text
     )
 
+    echo "$instance ID: $instance_id"
 done
