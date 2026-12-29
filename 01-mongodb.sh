@@ -36,3 +36,4 @@ validate $? "install MongoDB"
 systemctl enable mongod 
 systemctl start mongod  
 validate $? "enable and start mongodb"
+
