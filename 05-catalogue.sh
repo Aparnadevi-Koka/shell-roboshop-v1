@@ -65,7 +65,7 @@ validate $? "Unzipping catalogue"
 npm install &>> $logs_file
 validate $? "Installing NodeJS dependencies"
 
-sed -i -e "s/DOMAIN_NAME/$domain_name/g" catalogue.service
+sed -i -e "s/DOMAIN_NAME/$domain_name/g" "$script_dir/catalogue.service"
 cp catalogue.service /etc/systemd/system/catalogue.service
 
 
