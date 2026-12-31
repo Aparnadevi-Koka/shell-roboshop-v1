@@ -47,15 +47,15 @@ else
     echo -e "$(timestamp) [INFO] system user roboshop already exists...${Y}SKIPPING${N}" | tee -a $logs_file
 fi
 
-# mkdir -p /app 
-# validate $? "Creating /app directory"
+mkdir -p /app 
+validate $? "Creating /app directory"
 
-# curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
-# validate $? "Downloading catalogue zip file"
+curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
+validate $? "Downloading catalogue zip file"
 
-# cd /app
-# unzip /tmp/catalogue.zip
-# validate $? "Unzipping catalogue"
+cd /app
+unzip /tmp/catalogue.zip
+validate $? "Unzipping catalogue"
 
 
 echo "$(timestamp) [INFO] time taken is $SECONDS seconds"
