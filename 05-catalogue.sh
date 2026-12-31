@@ -4,6 +4,7 @@ user_id=$(id -u)
 logs_folder="/var/log/roboshop"
 logs_file=${logs_folder}/${0}.log
 domain_name="aparnadevops.online"
+script_dir=$(dirname "$(realpath "$0")")
 R="\e[31m"
 G="\e[32m"
 Y="\e[33m"
@@ -55,7 +56,7 @@ curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/robosho
 validate $? "Downloading catalogue zip file"
 
 cd /app
-unzip /tmp/catalogue.zip &>> $logs_file
+unzip -o /tmp/catalogue.zip -d /app &>> $logs_file
 validate $? "Unzipping catalogue"
 
 npm install &>> $logs_file
@@ -69,6 +70,12 @@ systemctl daemon-reload &>> $logs_file
 systemctl enable catalogue
 systemctl start catalogue &>> $logs_file
 validate $? "Starting and enabling catalogue service"
+
+cp "scripts_dir/mongo.repo" /etc/yum.repos.d/mongo.repo
+validate $? "Adding mongo repo"
+
+dnf install mongodb-mongosh -y &>> $logs_file
+validate $? "Installing MongoDB client
 
 
 echo "$(timestamp) [INFO] time taken is $SECONDS seconds"
