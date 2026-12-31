@@ -39,8 +39,24 @@ dnf module enable nodejs:24 -y &>> $logs_file
 dnf install nodejs -y &>> $logs_file
 validate $? "Installing NodeJS 24"
 
-useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
-validate $? "Creating roboshop system user" 
+id roboshop &>> $logs_file
+if [ $? -ne 0 ]; then
+    useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
+    validate $? "Creating  system user"
+else
+    echo -e "$(timestamp) [INFO] system user roboshop already exists...${Y}SKIPPING${N}" | tee -a $logs_file
+fi
+
+# mkdir -p /app 
+# validate $? "Creating /app directory"
+
+# curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
+# validate $? "Downloading catalogue zip file"
+
+# cd /app
+# unzip /tmp/catalogue.zip
+# validate $? "Unzipping catalogue"
+
 
 echo "$(timestamp) [INFO] time taken is $SECONDS seconds"
 echo "$(timestamp) [INFO] ===== Script started execution ======" | tee -a $logs_file
