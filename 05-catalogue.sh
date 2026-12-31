@@ -49,6 +49,9 @@ else
     echo -e "$(timestamp) [INFO] system user roboshop already exists...${Y}SKIPPING${N}" | tee -a $logs_file
 fi
 
+rm -rf /app &>> $logs_file
+validate $? "Removing existing /app directory"
+
 mkdir -p /app 
 validate $? "Creating /app directory"
 
@@ -56,7 +59,7 @@ curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/robosho
 validate $? "Downloading catalogue zip file"
 
 cd /app
-unzip -o /tmp/catalogue.zip -d /app &>> $logs_file
+unzip /tmp/catalogue.zip -d /app &>> $logs_file
 validate $? "Unzipping catalogue"
 
 npm install &>> $logs_file
