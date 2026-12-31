@@ -45,8 +45,8 @@ validate $? "Starting and enabling RabbitMQ server"
 
 rabbitmqctl list_users | grep -qw "roboshop"
 if [ $? -ne 0 ]; then
-rabbitmqctl add_user roboshop roboshop123 &>> $logs_file
-validate $? "Creating RabbitMQ user for Roboshop"
+    rabbitmqctl add_user roboshop roboshop123 &>> $logs_file
+    validate $? "Creating RabbitMQ user for Roboshop"
 else
     echo -e  "$(timestamp) [INFO] RabbitMQ user already exist....${Y}SKIPPING${N}"
 fi
