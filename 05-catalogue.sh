@@ -66,7 +66,7 @@ npm install &>> $logs_file
 validate $? "Installing NodeJS dependencies"
 
 sed -i -e "s/DOMAIN_NAME/$domain_name/g" "$script_dir/catalogue.service"
-cp catalogue.service /etc/systemd/system/catalogue.service
+cp "$script_dir/catalogue.service" /etc/systemd/system/catalogue.service
 
 
 systemctl daemon-reload &>> $logs_file
@@ -74,7 +74,7 @@ systemctl enable catalogue
 systemctl start catalogue &>> $logs_file
 validate $? "Starting and enabling catalogue service"
 
-cp "scripts_dir/mongo.repo" /etc/yum.repos.d/mongo.repo
+cp "$script_dir/mongo.repo" /etc/yum.repos.d/mongo.repo
 validate $? "Adding mongo repo"
 
 dnf install mongodb-mongosh -y &>> $logs_file
