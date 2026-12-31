@@ -78,7 +78,7 @@ cp "$script_dir/mongo.repo" /etc/yum.repos.d/mongo.repo
 validate $? "Adding mongo repo"
 
 dnf install mongodb-mongosh -y &>> $logs_file
-validate $? "Installing MongoDB client
+validate $? "Installing MongoDB client"
 
 
 echo "$(timestamp) [INFO] time taken is $SECONDS seconds"
