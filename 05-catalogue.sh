@@ -3,6 +3,7 @@
 user_id=$(id -u)
 logs_folder="/var/log/roboshop"
 logs_file=${logs_folder}/${0}.log
+domain_name="aparnadevops.online"
 R="\e[31m"
 G="\e[32m"
 Y="\e[33m"
@@ -54,8 +55,20 @@ curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/robosho
 validate $? "Downloading catalogue zip file"
 
 cd /app
-unzip /tmp/catalogue.zip
+unzip /tmp/catalogue.zip &>> $logs_file
 validate $? "Unzipping catalogue"
+
+npm install &>> $logs_file
+validate $? "Installing NodeJS dependencies"
+
+sed -i -e "s/DOMAIN_NAME/$domain_name" catalogue.service
+cp catalogue.service /etc/systemd/system/catalogue.service
+
+
+systemctl daemon-reload &>> $logs_file
+systemctl enable catalogue
+systemctl start catalogue &>> $logs_file
+validate $? "Starting and enabling catalogue service"
 
 
 echo "$(timestamp) [INFO] time taken is $SECONDS seconds"
